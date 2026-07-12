@@ -1,0 +1,6 @@
+# GitHub Update Once A Day
+@reboot pi bash /home/pi/scripts/spv/ghupdate.sh &
+0 1 * * * pi bash /home/pi/scripts/spv/ghupdate.sh &
+
+# Cleanup Once a Week
+30 1 * * 2 pi bash /home/pi/scripts/spv/cleanup.sh &

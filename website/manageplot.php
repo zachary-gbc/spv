@@ -17,7 +17,7 @@
 			$start2input=strtotime($_POST["start2$x"]); $start2=date('Y-m-d H:i:s',$start2input);
 			$start3input=strtotime($_POST["start3$x"]); $start3=date('Y-m-d H:i:s',$start3input);
 
-			$update="UPDATE StagePlots SET Plot_Name='$name', Plot_EventDate='$eventdate', Plot_Start1='$start1', Plot_Start2='$start2', Plot_Start3='$start3' WHERE (Plot_ID='$id')";
+			$update="UPDATE spv_StagePlots SET Plot_Name='$name', Plot_EventDate='$eventdate', Plot_Start1='$start1', Plot_Start2='$start2', Plot_Start3='$start3' WHERE (Plot_ID='$id')";
 			if(!mysqli_query($db,$update)) { echo("Unable to Run Query: $update"); exit; }
 			if(isset($_POST["delete$x"])) { $delete="DELETE FROM StagePlots WHERE (Plot_ID='$id')"; if(!mysqli_query($db,$delete)) { echo("Unable to Run Query: $delete"); exit; } }
 			$x++;
@@ -31,7 +31,7 @@
 			$newstart1input=strtotime($_POST['newstart1']); $newstart1=date('Y-m-d H:i:s',$newstart1input);
 			$newstart2input=strtotime($_POST['newstart2']); $newstart2=date('Y-m-d H:i:s',$newstart2input);
 			$newstart3input=strtotime($_POST['newstart3']); $newstart3=date('Y-m-d H:i:s',$newstart3input);
-			$insert="INSERT INTO StagePlots(Plot_Name, Plot_Location, Plot_EventDate, Plot_Start1, Plot_Start2, Plot_Start3) VALUES('$newplot', '$newlocation', '$neweventdate', '$newstart1', '$newstart2', '$newstart3')";
+			$insert="INSERT INTO spv_StagePlots(Plot_Name, Plot_Location, Plot_EventDate, Plot_Start1, Plot_Start2, Plot_Start3) VALUES('$newplot', '$newlocation', '$neweventdate', '$newstart1', '$newstart2', '$newstart3')";
 			if(!mysqli_query($db,$insert)) { echo("Unable to Add New Plot"); exit; }
 
 			$lastid=mysqli_insert_id($db);
@@ -40,19 +40,19 @@
 			imagedestroy($image);
 		}
 
-		$deleteold="SELECT Plot_ID FROM StagePlots WHERE (Plot_EventDate < NOW() - INTERVAL 6 DAY)"; $id="";
+		$deleteold="SELECT Plot_ID FROM spv_StagePlots WHERE (Plot_EventDate < NOW() - INTERVAL 6 DAY)"; $id="";
 		if(!$rs=mysqli_query($db,$deleteold)) { echo("Unable to Run Query: $deleteold"); exit; }
 		while($row = mysqli_fetch_array($rs))
 		{
 			$id=$row['Plot_ID'];
 			unlink("files/$id.png");
-			$delete="DELETE FROM StagePlots WHERE (Plot_ID='$id')"; $id="";
+			$delete="DELETE FROM spv_StagePlots WHERE (Plot_ID='$id')"; $id="";
 			if(!mysqli_query($db,$delete)) { echo("Unable to Run Query: $delete"); exit; }
 		}
 	}
 
 	$defaultnow=date("Y-n-d\TH:m"); $templates="";
-	$plots="SELECT Plot_ID, Plot_Name, Plot_EventDate, Plot_Start1, Plot_Start2, Plot_Start3, Location_Name, GREATEST(Plot_Start1, Plot_Start2, Plot_Start3) AS MaxStart FROM StagePlots INNER JOIN Locations ON StagePlots.Plot_Location=Locations.Location_ID ORDER BY Plot_Location, MaxStart DESC"; $table=""; $x=0;
+	$plots="SELECT Plot_ID, Plot_Name, Plot_EventDate, Plot_Start1, Plot_Start2, Plot_Start3, Location_Name, GREATEST(Plot_Start1, Plot_Start2, Plot_Start3) AS MaxStart FROM spv_StagePlots INNER JOIN spv_Locations ON spv_StagePlots.Plot_Location=spv_Locations.Location_ID ORDER BY Plot_Location, MaxStart DESC"; $table=""; $x=0;
 	if(!$rs=mysqli_query($db,$plots)) { echo("Unable to Run Query: $plots"); exit; }
 	while($row = mysqli_fetch_array($rs))
 	{
@@ -76,7 +76,7 @@
 		$table.=("</tr>\n");
 	}
 
-	$alllocations="SELECT Location_ID, Location_Name, Template_File FROM Locations ORDER BY Location_Name"; $locations="";
+	$alllocations="SELECT Location_ID, Location_Name, Template_File FROM spv_Locations ORDER BY Location_Name"; $locations="";
 	if(!$rs=mysqli_query($db,$alllocations)) { echo("Unable to Run Query: $alllocations"); exit; }
 	while($row = mysqli_fetch_array($rs))
 	{
