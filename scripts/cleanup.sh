@@ -8,4 +8,4 @@ echo "MESSAGE $datetime: Starting cleanup" >> /home/pi/log/spv/$log.log
 find /home/pi/log/spv -mtime +30 -type f -delete
 
 # Delete old stage plots
-find /var/www/html/spv/files -mtime +60 -type f -delete
+find /var/www/html/spv/files -mtime +90 -type f -delete
