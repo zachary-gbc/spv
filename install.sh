@@ -10,6 +10,8 @@ else
     sudo apt-get upgrade -y
 fi
 
+sudo apt install php-gd
+
 . /var/www/conf/csdb.conf
 lanip=$(hostname -I | tr -d ' ')
 

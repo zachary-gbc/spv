@@ -1,5 +1,6 @@
 <?php
 header('Content-Type: image/png');
+include($_SERVER['DOCUMENT_ROOT'] . '/other/dblogin.php');
 
 $width=1600;
 $height=800;
@@ -39,7 +40,7 @@ while($row = mysqli_fetch_array($rs))
     $arcendangle=$row['SPL_ArcEndAngle'];
 
     if($lineorarc == "L") { imageline($image,$linestartx,$linestarty,$lineendx,$lineendy,$black); }
-    else { imagearc($image,$arccenterx,$arccentery,$arcwidth,$archeight,$arcstartangle,$arcendangle); }
+    else { imagearc($image,$arccenterx,$arccentery,$arcwidth,$archeight,$arcstartangle,$arcendangle,$black); }
 }
 
 // Get plot item locations
@@ -82,7 +83,7 @@ else
 {
     //Get default location items
     $getlocationitems="SELECT * FROM spv_StageLocations WHERE (SL_PlotTemplate='$plottemplate')";
-    if(!$rs=mysqli_query($db,$getlines)) { echo("Unable to Run Query: $getlines"); exit; }
+    if(!$rs=mysqli_query($db,$getlocationitems)) { echo("Unable to Run Query: $getlocationitems"); exit; }
     while($row = mysqli_fetch_array($rs))
     {
         $location=$row['SL_ID'];
@@ -94,7 +95,7 @@ else
         if(trim($main) != "")
         {
             $textwidth=strlen($main) * $characterwidth / 2;
-            imageString($image,1,$plsx[$location]-$textwidth,$plsy[$location],$main,$black);
+            imagettftext($image,25,0,$plsx[$location]-$textwidth,$plsy[$location],$black,"inter.ttf",$main);
         }
         if(trim($sub1) != "")
         {
@@ -113,7 +114,6 @@ else
 //Output image
 imagepng($image);
 imagedestroy($image);
-
 ?>
 <!--
 imageline($image,5,5,1595,795,$black);

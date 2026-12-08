@@ -50,7 +50,7 @@
     }
 
     $defaultnow=date("Y-n-d\TH:m"); $templates="";
-    $plots="SELECT Plot_ID, Plot_Name, Plot_EventDate, Plot_Start1, Plot_Start2, Plot_Start3, Location_Name, GREATEST(Plot_Start1, Plot_Start2, Plot_Start3) AS MaxStart FROM spv_StagePlots INNER JOIN spv_Locations ON spv_StagePlots.Plot_Location=spv_Locations.Location_ID ORDER BY Plot_Location, MaxStart DESC"; $table=""; $x=0;
+    $plots="SELECT Plot_ID, Plot_Name, Plot_EventDate, Plot_Start1, Plot_Start2, Location_Name, GREATEST(Plot_Start1, Plot_Start2) AS MaxStart FROM spv_StagePlots INNER JOIN spv_Locations ON spv_StagePlots.Plot_Location=spv_Locations.Location_ID ORDER BY Plot_Location, MaxStart DESC"; $table=""; $x=0;
     if(!$rs=mysqli_query($db,$plots)) { echo("Unable to Run Query: $plots"); exit; }
     while($row = mysqli_fetch_array($rs))
     {

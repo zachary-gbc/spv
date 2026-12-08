@@ -11,10 +11,10 @@ CREATE TABLE spv_StagePlots(
 
 DROP TABLE IF EXISTS spv_Locations;
 CREATE TABLE spv_Locations(
-    Loc__ID INT NOT NULL AUTO_INCREMENT,
+    Loc_ID INT NOT NULL AUTO_INCREMENT,
     Loc_Name VARCHAR(100) NOT NULL,
     Loc_Template VARCHAR(100) NULL,
-    PRIMARY KEY(Location_ID)
+    PRIMARY KEY(Loc_ID)
 );
 
 DROP TABLE IF EXISTS spv_StagePlotTemplates;
@@ -39,13 +39,12 @@ CREATE TABLE spv_StagePlotLines(
     SPL_ArcHeight INT NULL, 
     SPL_ArcStartAngle INT NULL, 
     SPL_ArcEndAngle INT NULL, 
-    PRIMARY KEY(SPT_ID)
+    PRIMARY KEY(SPL_ID)
 );
 
 DROP TABLE IF EXISTS spv_StageLocations;
 CREATE TABLE spv_StageLocations(
     SL_ID INT NOT NULL AUTO_INCREMENT,
-    SL_Name VARCHAR(100) NOT NULL,
     SL_PlotTemplate INT NOT NULL,
     SL_StartX INT NULL,
     SL_StartY INT NULL,
@@ -63,5 +62,5 @@ CREATE TABLE spv_CustomPlots(
     CP_MainText VARCHAR(100) NULL,
     CP_SubText1 VARCHAR(100) NULL,
     CP_SubText2 VARCHAR(100) NULL,
-    PRIMARY_KEY(CP_ID, CP_Location)
+    PRIMARY KEY(CP_PlotID, CP_StageLocation)
 );
