@@ -8,7 +8,7 @@ $image=imagecreatetruecolor($width,$height);
 $backgroundcolor=imagecolorallocate($image,255,255,255);
 $black=imagecolorallocate($image,0,0,0);
 $plottemplate=1;
-$characterheight=20;
+$characterheight=21;
 imagefill($image,0,0,$backgroundcolor);
 
 // Get plot template
@@ -99,16 +99,16 @@ else
         }
         if(trim($sub1) != "")
         {
-            $bbox=imagettfbbox(16,0,(__DIR__ . "/inter.ttf"),$sub1);
+            $bbox=imagettfbbox(14,0,(__DIR__ . "/inter.ttf"),$sub1);
             $textwidth=(($bbox[2]-$bbox[0])/2);
-            imagettftext($image,16,0,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$black,(__DIR__ . "/inter.ttf"),$sub1);
+            imagettftext($image,14,0,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$black,(__DIR__ . "/inter.ttf"),$sub1);
             $offset=$offset + $characterheight + 3;
         }
         if(trim($sub2) != "")
         {
-            $bbox=imagettfbbox(16,0,(__DIR__ . "/inter.ttf"),$sub2);
+            $bbox=imagettfbbox(14,0,(__DIR__ . "/inter.ttf"),$sub2);
             $textwidth=(($bbox[2]-$bbox[0])/2);
-            imagettftext($image,16,0,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$black,(__DIR__ . "/inter.ttf"),$sub2);
+            imagettftext($image,14,0,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$black,(__DIR__ . "/inter.ttf"),$sub2);
         }
     }
 }

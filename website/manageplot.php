@@ -3,7 +3,7 @@
 <?php include('posttitle.php'); ?>
 
 <div class="header">Stage Plot Viewer</div>
-<a href='index.php'>View Next Plot</a><br><br>
+<a href='index.php'>View Next Plot</a> &nbsp; | &nbsp; <a href='plottemplates.php'>Plot Templates</a><br><br>
 <?php
     if(isset($_POST['submit']))
     {
