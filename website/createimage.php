@@ -1,0 +1,145 @@
+<?php
+header('Content-Type: image/png');
+
+$width=1600;
+$height=800;
+$image=imagecreatetruecolor($width,$height);
+$backgroundcolor=imagecolorallocate($image,255,255,255);
+$black=imagecolorallocate($image,0,0,0);
+$plottemplate=1;
+$characterwidth=imagefontwidth("sample");
+$characterheight=imagefontheight("sample");
+imagefill($image,0,0,$backgroundcolor);
+
+// Get plot template
+if(isset($_GET['template'])) { $plottemplate=$_GET['template']; }
+elseif(isset($_GET['plot']))
+{
+    $plot=$_GET['plot'];
+    $getplottemplate="SELECT CP_PlotTemplate FROM spv_CustomPlots WHERE (CP_PlotID='$plot') LIMIT 1";
+    if(!$rs=mysqli_query($db,$getplottemplate)) { echo("Unable to Run Query: $getplottemplate"); exit; }
+    while($row = mysqli_fetch_array($rs)) { $plottemplate=$row['CP_PlotTemplate']; }
+}
+
+// Draw lines for plot
+$getlines="SELECT * FROM spv_StagePlotLines WHERE (SPL_PlotTemplate='$plottemplate')";
+if(!$rs=mysqli_query($db,$getlines)) { echo("Unable to Run Query: $getlines"); exit; }
+while($row = mysqli_fetch_array($rs))
+{
+    $lineorarc=$row['SPL_LineOrArc'];
+    $linestartx=$row['SPL_LineStartX'];
+    $linestarty=$row['SPL_LineStartY'];
+    $lineendx=$row['SPL_LineEndX'];
+    $lineendy=$row['SPL_LineEndY'];
+    $arccenterx=$row['SPL_ArcCenterX'];
+    $arccentery=$row['SPL_ArcCenterY'];
+    $arcwidth=$row['SPL_ArcWidth'];
+    $archeight=$row['SPL_ArcHeight'];
+    $arcstartangle=$row['SPL_ArcStartAngle'];
+    $arcendangle=$row['SPL_ArcEndAngle'];
+
+    if($lineorarc == "L") { imageline($image,$linestartx,$linestarty,$lineendx,$lineendy,$black); }
+    else { imagearc($image,$arccenterx,$arccentery,$arcwidth,$archeight,$arcstartangle,$arcendangle); }
+}
+
+// Get plot item locations
+$getlocations="SELECT * FROM spv_StageLocations WHERE (SL_PlotTemplate=$plottemplate)"; $plsx=array(); $plsy=array();
+if(!$rs=mysqli_query($db,$getlocations)) { echo("Unable to Run Query: $getlocations"); exit; }
+while($row = mysqli_fetch_array($rs)) { $id=$row['SL_ID']; $plsx[$id]=$row['SL_StartX']; $plsy[$id]=$row['SL_StartY']; }
+
+if(isset($plot))
+{
+    //Get location items
+    $getlocationitems="SELECT * FROM spv_CustomPlots WHERE (CP_PlotID='$plot')";
+    if(!$rs=mysqli_query($db,$getlines)) { echo("Unable to Run Query: $getlines"); exit; }
+    while($row = mysqli_fetch_array($rs))
+    {
+        $location=$row['CP_StageLocation'];
+        $main=$row['CP_MainText'];
+        $sub1=$row['CP_SubText1'];
+        $sub2=$row['CP_SubText2'];
+        $offset=$characterheight + 3;
+
+        if(trim($main) != "")
+        {
+            $textwidth=strlen($main) * $characterwidth / 2;
+            imageString($image,1,$plsx[$location]-$textwidth,$plsy[$location],$main,$black);
+        }
+        if(trim($sub1) != "")
+        {
+            $textwidth=strlen($sub1) * $characterwidth / 2;
+            imageString($image,1,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$sub1,$black);
+            $offset=$offset + $characterheight + 3;
+        }
+        if(trim($sub2) != "")
+        {
+            $textwidth=strlen($sub2) * $characterwidth / 2;
+            imageString($image,1,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$sub2,$black);
+        }
+    }
+}
+else
+{
+    //Get default location items
+    $getlocationitems="SELECT * FROM spv_StageLocations WHERE (SL_PlotTemplate='$plottemplate')";
+    if(!$rs=mysqli_query($db,$getlines)) { echo("Unable to Run Query: $getlines"); exit; }
+    while($row = mysqli_fetch_array($rs))
+    {
+        $location=$row['SL_ID'];
+        $main=$row['SL_DefaultMainText'];
+        $sub1=$row['SL_DefaultSub1Text'];
+        $sub2=$row['SL_DefaultSub2Text'];
+        $offset=$characterheight + 3;
+
+        if(trim($main) != "")
+        {
+            $textwidth=strlen($main) * $characterwidth / 2;
+            imageString($image,1,$plsx[$location]-$textwidth,$plsy[$location],$main,$black);
+        }
+        if(trim($sub1) != "")
+        {
+            $textwidth=strlen($sub1) * $characterwidth / 2;
+            imageString($image,1,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$sub1,$black);
+            $offset=$offset + $characterheight + 3;
+        }
+        if(trim($sub2) != "")
+        {
+            $textwidth=strlen($sub2) * $characterwidth / 2;
+            imageString($image,1,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$sub2,$black);
+        }
+    }
+}
+
+//Output image
+imagepng($image);
+imagedestroy($image);
+
+?>
+<!--
+imageline($image,5,5,1595,795,$black);
+imageline($image,5,5,5,600,$black);
+imageline($image,1595,5,1595,600,$black);
+imagearc($image,800,20,150,150,30,170);
+
+// 7. Render Text
+// Option A: Use internal system fonts (Built-in, simple, but limited styling)
+// imagestring(image, font_size_1_to_5, x, y, string, color)
+$textstring="Person Name";
+imagestring($image,1,50,100,$textstring,$black);
+
+
+// 4. Calculate X and Y for center alignment
+$fontwidth=imagefontwidth($textstring);
+$textwidth=strlen($textstring) * $fontwidth;
+
+
+// 5. Draw the centered string
+imagestring($im, $font, $x, $y, $text, $textColor);
+
+// 8. Output the image to the browser
+imagepng($image);
+
+// 9. Free up system memory
+imagedestroy($image);
+?>
+-->

@@ -12,18 +12,16 @@ if(isset($_GET['plot']))
 elseif(isset($_GET['location']))
 {
     $location=$_GET['location']; $plotid=""; $name=""; $idarray=array(); $names=array(); 
-    $plots="SELECT Plot_ID, Plot_Name, Plot_Start1, Plot_Start2, Plot_Start3 FROM spv_StagePlots WHERE (Plot_Location=$location)";
+    $plots="SELECT Plot_ID, Plot_Name, Plot_Start1, Plot_Start2 FROM spv_StagePlots WHERE (Plot_Location=$location)";
     if(!$rs=mysqli_query($db,$plots)) { echo("Unable to Run Query: $plots"); exit; }
     while($row = mysqli_fetch_array($rs))
     {
         $id=$row['Plot_ID']; $names[$id]=$row['Plot_Name'];
         $start1=strtotime($row['Plot_Start1']);
         $start2=strtotime($row['Plot_Start2']);
-        $start3=strtotime($row['Plot_Start3']);
 
         if($start1 <= time()) { $idarray[$start1]=$id; }
         if($start2 <= time()) { $idarray[$start2]=$id; }
-        if($start3 <= time()) { $idarray[$start3]=$id; }
     }
     ksort($idarray);
     if(count($idarray) > 0) { $plotid=end($idarray); $name=$names[$plotid]; }

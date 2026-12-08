@@ -6,14 +6,62 @@ CREATE TABLE spv_StagePlots(
     Plot_EventDate DATE NULL, 
     Plot_Start1 DATETIME NULL, 
     Plot_Start2 DATETIME NULL, 
-    Plot_Start3 DATETIME NULL, 
     PRIMARY KEY(Plot_ID)
 );
 
 DROP TABLE IF EXISTS spv_Locations;
 CREATE TABLE spv_Locations(
-    Location_ID INT NOT NULL AUTO_INCREMENT,
-    Location_Name VARCHAR(100) NOT NULL,
-    Template_File VARCHAR(100) NULL,
+    Loc__ID INT NOT NULL AUTO_INCREMENT,
+    Loc_Name VARCHAR(100) NOT NULL,
+    Loc_Template VARCHAR(100) NULL,
     PRIMARY KEY(Location_ID)
+);
+
+DROP TABLE IF EXISTS spv_StagePlotTemplates;
+CREATE TABLE spv_StagePlotTemplates(
+    SPT_ID INT NOT NULL AUTO_INCREMENT,
+    SPT_Name VARCHAR(100) NOT NULL, 
+    PRIMARY KEY(SPT_ID)
+);
+
+DROP TABLE IF EXISTS spv_StagePlotLines;
+CREATE TABLE spv_StagePlotLines(
+    SPL_ID INT NOT NULL AUTO_INCREMENT,
+    SPL_PlotTemplate INT NOT NULL,
+    SPL_LineOrArc CHAR(1) NOT NULL DEFAULT 'L',
+    SPL_LineStartX INT NULL, 
+    SPL_LineStartY INT NULL, 
+    SPL_LineEndX INT NULL, 
+    SPL_LineEndY INT NULL, 
+    SPL_ArcCenterX INT NULL, 
+    SPL_ArcCenterY INT NULL, 
+    SPL_ArcWidth INT NULL, 
+    SPL_ArcHeight INT NULL, 
+    SPL_ArcStartAngle INT NULL, 
+    SPL_ArcEndAngle INT NULL, 
+    PRIMARY KEY(SPT_ID)
+);
+
+DROP TABLE IF EXISTS spv_StageLocations;
+CREATE TABLE spv_StageLocations(
+    SL_ID INT NOT NULL AUTO_INCREMENT,
+    SL_Name VARCHAR(100) NOT NULL,
+    SL_PlotTemplate INT NOT NULL,
+    SL_StartX INT NULL,
+    SL_StartY INT NULL,
+    SL_DefaultMainText VARCHAR(100) NULL,
+    SL_DefaultSub1Text VARCHAR(100) NULL,
+    SL_DefaultSub2Text VARCHAR(100) NULL,
+    PRIMARY KEY(SL_ID)
+);
+
+DROP TABLE IF EXISTS spv_CustomPlots;
+CREATE TABLE spv_CustomPlots(
+    CP_PlotID INT NOT NULL,
+    CP_PlotTemplate INT NOT NULL,
+    CP_StageLocation INT NOT NULL,
+    CP_MainText VARCHAR(100) NULL,
+    CP_SubText1 VARCHAR(100) NULL,
+    CP_SubText2 VARCHAR(100) NULL,
+    PRIMARY_KEY(CP_ID, CP_Location)
 );

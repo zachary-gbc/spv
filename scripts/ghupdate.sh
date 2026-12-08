@@ -10,7 +10,7 @@ datetime=$(date '+%Y-%m-%d %H:%M:%S');
 echo "MESSAGE $datetime: Starting ghupdate" >> /home/pi/log/spv/$log.log
 
 sudo rm -r -f /home/pi/spv
-git clone --depth=1 https://github.com/zachary-gbc/spv /home/pi/spv
+git clone --depth=1 -b move-to-csdb https://github.com/zachary-gbc/spv /home/pi/spv
 cd /home/pi/spv
 lastcommit=$(git log --pretty=format:"%H")
 
