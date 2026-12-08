@@ -73,6 +73,7 @@ if(isset($_POST['submit']))
         }
         $x++;
     }
+
     $x=1;
     while(isset($_POST["lid$x"]))
     {
@@ -82,9 +83,9 @@ if(isset($_POST['submit']))
         $main=str_replace("'","''",$_POST["main$x"]);
         $sub1=str_replace("'","''",$_POST["sub1$x"]);
         $sub2=str_replace("'","''",$_POST["sub2$x"]);
-        $update="UPDATE spv_StageLocations SET SL_StartX='$lstartx', SL_StartY='$lstarty', SL_DefaultMainText='$main', SL_DefaultSub1Text='$sub1', SL_DefaultSub2Text='$sub2' WHERE (SL_ID='$id')";
+        $update="UPDATE spv_StageLocations SET SL_StartX='$lstartx', SL_StartY='$lstarty', SL_DefaultMainText='$main', SL_DefaultSub1Text='$sub1', SL_DefaultSub2Text='$sub2' WHERE (SL_ID='$lid')";
         if(!$rs=mysqli_query($db,$update)) { echo("Unable to Run Query: $update"); exit; }
-        if(isset($_POST["delete$x"]))
+        if(isset($_POST["ldelete$x"]))
         {
             $delete="DELETE FROM spv_StageLocations WHERE (SL_ID='$lid')";
             if(!$rs=mysqli_query($db,$delete)) { echo("Unable to Run Query: $delete"); exit; }
@@ -159,11 +160,11 @@ if(isset($_GET['template']))
     $table.=("<td><input type='number' style='width:75px' min='0' max='360' name='newend' /></td>\n");
     $table.=("</tr>\n");
 
-    $getlocations="SELECT * FROM spv_StageLocations WHERE (SL_PlotTemplate='$template')"; $ltable=""; $x=0;
+    $getlocations="SELECT * FROM spv_StageLocations WHERE (SL_PlotTemplate='$template')"; $ltable=""; $x=1;
     if(!$rs=mysqli_query($db,$getlocations)) { echo("Unable to Run Query: $getlocations"); exit; }
     while($row = mysqli_fetch_array($rs))
     {
-        if(($x%2) == 0) { $ltable.=("<tr class='tr_odd'>\n"); } else { $ltable.=("<tr class='tr_even'>\n"); } $x++;
+        if(($x%2) == 0) { $ltable.=("<tr class='tr_odd'>\n"); } else { $ltable.=("<tr class='tr_even'>\n"); }
         $ltable.=("<th><input type='hidden' name='lid$x' value='" . $row['SL_ID'] . "' />" . $row['SL_ID'] . "</th>\n");
         $ltable.=("<td><input type='number' style='width:75px' min='0' max='800' name='lstartx$x' value='" . $row['SL_StartX'] . "' /></td>\n");
         $ltable.=("<td><input type='number' style='width:75px' min='0' max='1600' name='lstarty$x' value='" . $row['SL_StartY'] . "' /></td>\n");
