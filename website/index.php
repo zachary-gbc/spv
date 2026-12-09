@@ -30,10 +30,10 @@ elseif(isset($_GET['location']))
 else
 {
     $locations.=("<div style='margin:auto;width:75%;text-align:center'>\n"); $plotid=""; $name="";
-    $alllocations="SELECT Location_ID, Location_Name FROM spv_StagePlots INNER JOIN spv_Locations ON spv_StagePlots.Plot_Location=spv_Locations.Location_ID GROUP BY Plot_Location ORDER BY Location_Name"; $haslocation=false;
+    $alllocations="SELECT Loc_ID, Loc_Name FROM spv_StagePlots INNER JOIN spv_Locations ON spv_StagePlots.Plot_Location=spv_Locations.Loc_ID GROUP BY Plot_Location ORDER BY Loc_Name"; $haslocation=false;
     if(!$rs=mysqli_query($db,$alllocations)) { echo("Unable to Run Query: $alllocations"); exit; }
     while($row = mysqli_fetch_array($rs))
-    { $locations.=("<br><h1><a href='?location=" . $row['Location_ID'] . "'>" . $row['Location_Name'] . "</a></h1><br>\n"); $haslocation=true; }
+    { $locations.=("<br><h1><a href='?location=" . $row['Loc_ID'] . "'>" . $row['Loc_Name'] . "</a></h1><br>\n"); $haslocation=true; }
     if($haslocation == false) { echo("<h1>No Locations or Plots Available, Please Check Back Later</h1>\n"); }
     $locations.=("</div>\n");
 }
@@ -46,7 +46,15 @@ if ($plotid != "")
 {
     echo("<div class='viewplotname'><br>$name</div><br>");
     if(file_exists("files/$plotid.png")) { echo("<img src='files/$plotid.png' class='viewplotimage'>"); }
-    else { echo("<div class='viewplotname'><br><br>No Plot File Available</div><br>"); }
+    else
+    {
+        $customplot="SELECT * FROM spv_CustomPlots WHERE (CP_PlotID='$plotid')"; $custom=false;
+        if(!$rs=mysqli_query($db,$customplot)) { echo("Unable to Run Query: $customplot"); exit; }
+        while($row = mysqli_fetch_array($rs)) { $custom=true; break; }
+
+        if($custom == true) { echo("<img src='createimage.php?plot=$plotid' class='viewplotimage'>"); }
+        else { echo("<div class='viewplotname'><br><br>No Plot File Available</div><br>"); }
+    }
     echo("<form method='get' action='index.php' style='text-align:center'>$urlvars<input type='submit' value='REFRESH' /></form>");
 }
 

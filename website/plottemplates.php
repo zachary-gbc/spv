@@ -174,18 +174,19 @@ if(isset($_GET['template']))
         $ltable.=("<th><input type='checkbox' name='ldelete$x' /></th>\n</tr>\n"); $x++;
     }
 
-    $ltable.=("<th></th>\n");
+    $ltable.=("<tr>\n<th colspan='7'> -- New Location -- </th>\n</tr>\n");
+    $ltable.=("<tr>\n<th></th>\n<th>Start X</th>\n<th>Start Y</th>\n<th>Main Text</th>\n<th>Sub Text 1</th>\n<th>Sub Text 2</th>\n</tr>\n<tr>\n<td></td>\n");
     $ltable.=("<td><input type='number' style='width:75px' min='0' max='800' name='newlstartx' /></td>\n");
     $ltable.=("<td><input type='number' style='width:75px' min='0' max='1600' name='newlstarty' /></td>\n");
     $ltable.=("<td><input type='text' style='width:100px' name='newmain' /></td>\n");
     $ltable.=("<td><input type='text' style='width:100px' name='newsub1' /></td>\n");
-    $ltable.=("<td><input type='text' style='width:100px' name='newsub2' /></td>\n");
+    $ltable.=("<td><input type='text' style='width:100px' name='newsub2' /></td>\n</tr>\n");
 
     echo("<form method='post' action=''>");
     echo("<input type='hidden' name='plottemplate' value='$template' />\n<h3 style='margin:0px'>Lines and Arcs:</h3>\n<table>$table</table>\n");
     echo("<input type='submit' name='submit' value='Submit Changes' /><br><br><h3 style='margin:0px'>Locations:</h3>\n");
-    echo("<table>\n<tr>\n<th>ID</th>\n<th>Start X</th>\n<th>Start Y</th>\n<th>Default Main Text</th>\n<th>Default Sub Text 1</th>\n");
-    echo("<th>Default Sub Text 2</th>\n<th>Delete</th>\n</tr>\n$ltable</table>\n");
+    echo("<table>\n<tr>\n<th>ID</th>\n<th>Start X</th>\n<th>Start Y</th>\n<th>Main Text</th>\n<th>Sub Text 1</th>\n");
+    echo("<th>Sub Text 2</th>\n<th>Delete</th>\n</tr>\n$ltable</table>\n");
     echo("<input type='submit' name='submit' value='Submit Changes' /></form>\n");
     echo("<br><iframe name='view' style='width:1600px;height:800px;border=0' src='createimage.php?template=$template'></iframe>");
 }

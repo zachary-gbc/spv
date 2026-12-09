@@ -2,7 +2,7 @@ DROP TABLE IF EXISTS spv_StagePlots;
 CREATE TABLE spv_StagePlots(
     Plot_ID INT NOT NULL AUTO_INCREMENT,
     Plot_Name VARCHAR(100) NOT NULL, 
-    Plot_Location INT NOT NULL, 
+    Plot_Location INT NOT NULL,
     Plot_EventDate DATE NULL, 
     Plot_Start1 DATETIME NULL, 
     Plot_Start2 DATETIME NULL, 

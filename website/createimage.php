@@ -7,8 +7,8 @@ $height=800;
 $image=imagecreatetruecolor($width,$height);
 $backgroundcolor=imagecolorallocate($image,255,255,255);
 $black=imagecolorallocate($image,0,0,0);
-$plottemplate=1;
-$characterheight=21;
+$plottemplate=0;
+$characterheight=22;
 imagefill($image,0,0,$backgroundcolor);
 
 // Get plot template
@@ -51,7 +51,7 @@ if(isset($plot))
 {
     //Get location items
     $getlocationitems="SELECT * FROM spv_CustomPlots WHERE (CP_PlotID='$plot')";
-    if(!$rs=mysqli_query($db,$getlines)) { echo("Unable to Run Query: $getlines"); exit; }
+    if(!$rs=mysqli_query($db,$getlocationitems)) { echo("Unable to Run Query: $getlines"); exit; }
     while($row = mysqli_fetch_array($rs))
     {
         $location=$row['CP_StageLocation'];
@@ -62,19 +62,54 @@ if(isset($plot))
 
         if(trim($main) != "")
         {
-            $textwidth=strlen($main) * $characterwidth / 2;
-            imageString($image,1,$plsx[$location]-$textwidth,$plsy[$location],$main,$black);
+            $bbox=imagettfbbox(25,0,(__DIR__ . "/inter.ttf"),$main);
+            $textwidth=(($bbox[2]-$bbox[0])/2);
+            imagettftext($image,25,0,$plsx[$location]-$textwidth,$plsy[$location],$black,(__DIR__ . "/inter.ttf"),$main);
         }
         if(trim($sub1) != "")
         {
-            $textwidth=strlen($sub1) * $characterwidth / 2;
-            imageString($image,1,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$sub1,$black);
+            $bbox=imagettfbbox(14,0,(__DIR__ . "/inter.ttf"),$sub1);
+            $textwidth=(($bbox[2]-$bbox[0])/2);
+            imagettftext($image,14,0,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$black,(__DIR__ . "/inter.ttf"),$sub1);
             $offset=$offset + $characterheight + 3;
         }
         if(trim($sub2) != "")
         {
-            $textwidth=strlen($sub2) * $characterwidth / 2;
-            imageString($image,1,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$sub2,$black);
+            $bbox=imagettfbbox(14,0,(__DIR__ . "/inter.ttf"),$sub2);
+            $textwidth=(($bbox[2]-$bbox[0])/2);
+            imagettftext($image,14,0,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$black,(__DIR__ . "/inter.ttf"),$sub2);
+        }
+    }
+}
+elseif(isset($_GET['main1']))
+{
+    $x=1;
+    while(isset($_GET["main$x"]))
+    {
+        $main=$_GET["main$x"];
+        $sub1=$_GET["sub1$x"];
+        $sub2=$_GET["sub2$x"];
+        $offset=$characterheight + 3;
+        $x++;
+
+        if(trim($main) != "")
+        {
+            $bbox=imagettfbbox(25,0,(__DIR__ . "/inter.ttf"),$main);
+            $textwidth=(($bbox[2]-$bbox[0])/2);
+            imagettftext($image,25,0,$plsx[$location]-$textwidth,$plsy[$location],$black,(__DIR__ . "/inter.ttf"),$main);
+        }
+        if(trim($sub1) != "")
+        {
+            $bbox=imagettfbbox(14,0,(__DIR__ . "/inter.ttf"),$sub1);
+            $textwidth=(($bbox[2]-$bbox[0])/2);
+            imagettftext($image,14,0,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$black,(__DIR__ . "/inter.ttf"),$sub1);
+            $offset=$offset + $characterheight + 3;
+        }
+        if(trim($sub2) != "")
+        {
+            $bbox=imagettfbbox(14,0,(__DIR__ . "/inter.ttf"),$sub2);
+            $textwidth=(($bbox[2]-$bbox[0])/2);
+            imagettftext($image,14,0,$plsx[$location]-$textwidth,$plsy[$location]+$offset,$black,(__DIR__ . "/inter.ttf"),$sub2);
         }
     }
 }
@@ -117,31 +152,3 @@ else
 imagepng($image);
 imagedestroy($image);
 ?>
-<!--
-imageline($image,5,5,1595,795,$black);
-imageline($image,5,5,5,600,$black);
-imageline($image,1595,5,1595,600,$black);
-imagearc($image,800,20,150,150,30,170);
-
-// 7. Render Text
-// Option A: Use internal system fonts (Built-in, simple, but limited styling)
-// imagestring(image, font_size_1_to_5, x, y, string, color)
-$textstring="Person Name";
-imagestring($image,1,50,100,$textstring,$black);
-
-
-// 4. Calculate X and Y for center alignment
-$fontwidth=imagefontwidth($textstring);
-$textwidth=strlen($textstring) * $fontwidth;
-
-
-// 5. Draw the centered string
-imagestring($im, $font, $x, $y, $text, $textColor);
-
-// 8. Output the image to the browser
-imagepng($image);
-
-// 9. Free up system memory
-imagedestroy($image);
-?>
--->
