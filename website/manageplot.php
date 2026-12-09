@@ -3,9 +3,20 @@
 <?php include('posttitle.php'); ?>
 
 <div class="header">Stage Plot Viewer</div>
-<a href='index.php'>View Next Plot</a> &nbsp; | &nbsp; <a href='plottemplates.php'>Plot Templates</a><br><br>
+<a href='index.php'>View Next Plot</a> &nbsp; | &nbsp; 
+<a href='manageplots.php'>Manage Plots</a> &nbsp; | &nbsp; 
+<a href='plottemplates.php'>Plot Templates</a><br><br>
+
 <?php
-    if(isset($_POST['submit']))
+    if(isset($_POST['delete']))
+    {
+        $id=$_POST['id'];
+        $delete1="DELETE FROM spv_CustomPlots WHERE (CP_PlotID='$id')";
+        $delete2="DELETE FROM spv_StagePlots WHERE (Plot_ID='$id')";
+        if(!mysqli_query($db,$delete1)) { echo("Unable to Run Query: $delete1"); exit; }
+        if(!mysqli_query($db,$delete2)) { echo("Unable to Run Query: $delete2"); exit; }
+    }
+    elseif(isset($_POST['submit']))
     {
         if(isset($_POST['plotname']) && trim($_POST['plotname']) != "")
         {
@@ -34,41 +45,38 @@
                 imagedestroy($image);
             }
 
-            if(isset($_POST['template']) && $_POST['template'] != "")
+            $template=$_POST['template'];
+            $delete="DELETE FROM spv_CustomPlots WHERE (CP_PlotID='$editid')";
+            if(!mysqli_query($db,$delete)) { echo("Unable to Run Query: $delete"); exit; }
+
+            if(isset($_POST['main1']) && $template != "")
             {
-                $template=$_POST['template'];
-                $delete="DELETE FROM spv_CustomPlots WHERE (CP_PlotID='$editid')";
-                if(!mysqli_query($db,$delete)) { echo("Unable to Run Query: $delete"); exit; }
-
-                if(isset($_POST['main1']))
+                $x=1;
+                while(isset($_POST["main$x"]))
                 {
-                    $x=1;
-                    while(isset($_POST["main$x"]))
-                    {
-                        $location=$_POST["location$x"];
-                        $main=str_replace("'","''",$_POST["main$x"]);
-                        $sub1=str_replace("'","''",$_POST["sub1$x"]);
-                        $sub2=str_replace("'","''",$_POST["sub2$x"]);
-                        $insert="INSERT INTO spv_CustomPlots(CP_PlotID, CP_PlotTemplate, CP_StageLocation, CP_MainText, CP_SubText1, CP_SubText2) VALUES('$editid', '$template', '$location', '$main', '$sub1', '$sub2')";
-                        if(!mysqli_query($db,$insert)) { echo("Unable to Run Query: $insert"); exit; }
-                        $x++;
-                    }
-                    //add new items
+                    $location=$_POST["location$x"];
+                    $main=str_replace("'","''",$_POST["main$x"]);
+                    $sub1=str_replace("'","''",$_POST["sub1$x"]);
+                    $sub2=str_replace("'","''",$_POST["sub2$x"]);
+                    $insert="INSERT INTO spv_CustomPlots(CP_PlotID, CP_PlotTemplate, CP_StageLocation, CP_MainText, CP_SubText1, CP_SubText2) VALUES('$editid', '$template', '$location', '$main', '$sub1', '$sub2')";
+                    if(!mysqli_query($db,$insert)) { echo("Unable to Run Query: $insert"); exit; }
+                    $x++;
                 }
-                else
+                //add new items
+            }
+            elseif($template != "")
+            {
+                $getlocationitems="SELECT * FROM spv_StageLocations WHERE (SL_PlotTemplate='$template')";
+                if(!$rs=mysqli_query($db,$getlocationitems)) { echo("Unable to Run Query: $getlocationitems"); exit; }
+                while($row = mysqli_fetch_array($rs))
                 {
-                    $getlocationitems="SELECT * FROM spv_StageLocations WHERE (SL_PlotTemplate='$template')";
-                    if(!$rs=mysqli_query($db,$getlocationitems)) { echo("Unable to Run Query: $getlocationitems"); exit; }
-                    while($row = mysqli_fetch_array($rs))
-                    {
-                        $location=$row['SL_ID'];
-                        $main=str_replace("'","''",$row['SL_DefaultMainText']);
-                        $sub1=str_replace("'","''",$row['SL_DefaultSub1Text']);
-                        $sub2=str_replace("'","''",$row['SL_DefaultSub2Text']);
+                    $location=$row['SL_ID'];
+                    $main=str_replace("'","''",$row['SL_DefaultMainText']);
+                    $sub1=str_replace("'","''",$row['SL_DefaultSub1Text']);
+                    $sub2=str_replace("'","''",$row['SL_DefaultSub2Text']);
 
-                        $insert="INSERT INTO spv_CustomPlots(CP_PlotID, CP_PlotTemplate, CP_StageLocation, CP_MainText, CP_SubText1, CP_SubText2) VALUES('$editid', '$template', '$location', '$main', '$sub1', '$sub2')";
-                        if(!mysqli_query($db,$insert)) { echo("Unable to Run Query: $insert"); exit; }
-                    }
+                    $insert="INSERT INTO spv_CustomPlots(CP_PlotID, CP_PlotTemplate, CP_StageLocation, CP_MainText, CP_SubText1, CP_SubText2) VALUES('$editid', '$template', '$location', '$main', '$sub1', '$sub2')";
+                    if(!mysqli_query($db,$insert)) { echo("Unable to Run Query: $insert"); exit; }
                 }
             }
         }
@@ -94,7 +102,7 @@
             while($row1 = mysqli_fetch_array($rs1)) { $customplot=$row1['CP_PlotTemplate']; $plotdetails="?plot=$editplot"; break; }
         }
         if(($x%2) == 0) { $table.=("<tr class='tr_odd'>\n"); } else { $table.=("<tr class='tr_even'>\n"); } $x++;
-        $tablestart1=""; $tablestart2="";
+        $event=""; $tablestart1=""; $tablestart2="";
         if(substr($row['Plot_EventDate'],0,4) != "1969") { $event=date("m/d/Y",strtotime($row['Plot_EventDate'])); }
         if(substr($row['Plot_Start1'],0,4) != "1969") { $tablestart1=date("m/d/Y H:iA",strtotime($row['Plot_Start1'])); }
         if(substr($row['Plot_Start2'],0,4) != "1969") { $tablestart2=date("m/d/Y H:iA",strtotime($row['Plot_Start2'])); }
@@ -106,7 +114,8 @@
         $table.=("<td>$tablestart1</td>\n");
         $table.=("<td>$tablestart2</td>\n");
         $table.=("<td style='text-align:center'><a href='?plot=" . $row['Plot_ID'] . "'/>View/Edit</a></td>\n");
-        $table.=("<td><input type='checkbox' name='delete$x' /></td>\n");
+        $table.=("<td><form method='post' action='manageplot.php'><input type='hidden' name='id' value='" . $row['Plot_ID'] . "' />");
+        $table.=("<input type='submit' name='delete' value='Delete' /></form></td>\n");
         $table.=("</tr>\n");
     }
 
@@ -137,7 +146,12 @@
     echo("Start 1: <input type='datetime-local' name='start1' value='$defaultnow' /><br>\n");
     echo("Start 2: <input type='datetime-local' name='start2' value='$start2' /><br>\n");
 
-    if($customplot == "") { echo("<br><br>You must hit submit to edit plot.<br><input type='submit' name='submit' value='Submit' />\n"); }
+    if($customplot == "")
+    {
+        echo("<br><br>You must hit submit to edit plot.<br><input type='submit' name='submit' value='Submit' />\n");
+        if(file_exists("files/$editplot.png"))
+        { echo("</div><div style='overflow:hidden;padding-left:25px'><img style='width:100%' src='files/$editplot.png'>\n</div>\n"); }
+    }
     else
     {
         $customlocations="SELECT * FROM spv_CustomPlots WHERE (CP_PlotID='$editplot')"; $x=1;
@@ -151,16 +165,15 @@
             $x++;
         }
         echo("<br><input type='submit' name='submit' value='Submit Changes' />");
+        echo("</div><div style='overflow:hidden;padding-left:25px'><img style='width:100%' src='createimage.php$plotdetails'>\n</div>\n");
     }
 
-    echo("</div><div style='overflow:hidden;padding-left:25px'><img style='width:100%' src='createimage.php$plotdetails'>\n</div>\n");
-    echo("<div style='clear:both'></div>\n");
+    echo("<div style='clear:both'></div>\n</form>\n");
     if($table != "")
     {
         echo("<br><br><table>\n<tr>\n<th>ID</th>\n<th>Location</th>\n<th>Plot Name</th>\n<th>Event Date</th>\n");
         echo("<th>Start 1</th>\n<th>Start 2</th>\n<th>View/Edit</th>\n<th>Delete</th>\n</tr>\n$table</table>\n");
     }
-    echo("</form>\n");
 
     if($downloadtemplates != "") { echo("<br><br><h3 style='margin:0px'>Download Templates:</h3>$downloadtemplates"); }
 

@@ -64,7 +64,7 @@ if(isset($plot))
         {
             $bbox=imagettfbbox(25,0,(__DIR__ . "/inter.ttf"),$main);
             $textwidth=(($bbox[2]-$bbox[0])/2);
-            imagettftext($image,25,0,$plsx[$location]-$textwidth,$plsy[$location],$black,(__DIR__ . "/inter.ttf"),$main);
+            imagettftext($image,25,0,$plsx[$location]-$textwidth,$plsy[$location],$black,(__DIR__ . "/inter-bold.ttf"),$main);
         }
         if(trim($sub1) != "")
         {
@@ -96,7 +96,7 @@ elseif(isset($_GET['main1']))
         {
             $bbox=imagettfbbox(25,0,(__DIR__ . "/inter.ttf"),$main);
             $textwidth=(($bbox[2]-$bbox[0])/2);
-            imagettftext($image,25,0,$plsx[$location]-$textwidth,$plsy[$location],$black,(__DIR__ . "/inter.ttf"),$main);
+            imagettftext($image,25,0,$plsx[$location]-$textwidth,$plsy[$location],$black,(__DIR__ . "/inter-bold.ttf"),$main);
         }
         if(trim($sub1) != "")
         {
@@ -130,7 +130,7 @@ else
         {
             $bbox=imagettfbbox(25,0,(__DIR__ . "/inter.ttf"),$main);
             $textwidth=(($bbox[2]-$bbox[0])/2);
-            imagettftext($image,25,0,$plsx[$location]-$textwidth,$plsy[$location],$black,(__DIR__ . "/inter.ttf"),$main);
+            imagettftext($image,25,0,$plsx[$location]-$textwidth,$plsy[$location],$black,(__DIR__ . "/inter-bold.ttf"),$main);
         }
         if(trim($sub1) != "")
         {

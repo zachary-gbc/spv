@@ -3,7 +3,10 @@
 <?php include('posttitle.php'); ?>
 
 <div class="header">Stage Plot Templates</div>
-<a href='manageplot.php'>Manage Plots</a><br><br>
+<a href='index.php'>View Next Plot</a> &nbsp; | &nbsp; 
+<a href='manageplots.php'>Manage Plots</a> &nbsp; | &nbsp; 
+<a href='plottemplates.php'>Plot Templates</a><br><br>
+
 <?php
 if(isset($_POST['submit']))
 {
@@ -166,8 +169,8 @@ if(isset($_GET['template']))
     {
         if(($x%2) == 0) { $ltable.=("<tr class='tr_odd'>\n"); } else { $ltable.=("<tr class='tr_even'>\n"); }
         $ltable.=("<th><input type='hidden' name='lid$x' value='" . $row['SL_ID'] . "' />" . $row['SL_ID'] . "</th>\n");
-        $ltable.=("<td><input type='number' style='width:75px' min='0' max='800' name='lstartx$x' value='" . $row['SL_StartX'] . "' /></td>\n");
-        $ltable.=("<td><input type='number' style='width:75px' min='0' max='1600' name='lstarty$x' value='" . $row['SL_StartY'] . "' /></td>\n");
+        $ltable.=("<td><input type='number' style='width:75px' min='0' max='1600' name='lstartx$x' value='" . $row['SL_StartX'] . "' /></td>\n");
+        $ltable.=("<td><input type='number' style='width:75px' min='0' max='800' name='lstarty$x' value='" . $row['SL_StartY'] . "' /></td>\n");
         $ltable.=("<td><input type='text' style='width:100px' name='main$x' value='" . $row['SL_DefaultMainText'] . "' /></td>\n");
         $ltable.=("<td><input type='text' style='width:100px' name='sub1$x' value='" . $row['SL_DefaultSub1Text'] . "' /></td>\n");
         $ltable.=("<td><input type='text' style='width:100px' name='sub2$x' value='" . $row['SL_DefaultSub2Text'] . "' /></td>\n");
@@ -176,8 +179,8 @@ if(isset($_GET['template']))
 
     $ltable.=("<tr>\n<th colspan='7'> -- New Location -- </th>\n</tr>\n");
     $ltable.=("<tr>\n<th></th>\n<th>Start X</th>\n<th>Start Y</th>\n<th>Main Text</th>\n<th>Sub Text 1</th>\n<th>Sub Text 2</th>\n</tr>\n<tr>\n<td></td>\n");
-    $ltable.=("<td><input type='number' style='width:75px' min='0' max='800' name='newlstartx' /></td>\n");
-    $ltable.=("<td><input type='number' style='width:75px' min='0' max='1600' name='newlstarty' /></td>\n");
+    $ltable.=("<td><input type='number' style='width:75px' min='0' max='1600' name='newlstartx' /></td>\n");
+    $ltable.=("<td><input type='number' style='width:75px' min='0' max='800' name='newlstarty' /></td>\n");
     $ltable.=("<td><input type='text' style='width:100px' name='newmain' /></td>\n");
     $ltable.=("<td><input type='text' style='width:100px' name='newsub1' /></td>\n");
     $ltable.=("<td><input type='text' style='width:100px' name='newsub2' /></td>\n</tr>\n");
