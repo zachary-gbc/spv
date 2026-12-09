@@ -2,7 +2,12 @@
 <title>Stage Plot Viewer Locations</title>
 <?php include('posttitle.php'); ?>
 
-<div class="header">Locations</div><br>
+<div class="header">Manage Locations</div>
+<a href='index.php'>View Next Plot</a> | 
+<a href='manageplots.php'>Manage Plots</a> | 
+<a href='plottemplates.php'>Manage Templates</a> | 
+<a href='locations.php'>Manage Locations</a><br><br>
+
 <?php
 if(isset($_POST['submit']))
 {

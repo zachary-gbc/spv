@@ -2,10 +2,11 @@
 <title>Stage Plot Templates</title>
 <?php include('posttitle.php'); ?>
 
-<div class="header">Stage Plot Templates</div>
-<a href='index.php'>View Next Plot</a> &nbsp; | &nbsp; 
-<a href='manageplots.php'>Manage Plots</a> &nbsp; | &nbsp; 
-<a href='plottemplates.php'>Plot Templates</a><br><br>
+<div class="header">Manage Templates</div>
+<a href='index.php'>View Next Plot</a> | 
+<a href='manageplots.php'>Manage Plots</a> | 
+<a href='plottemplates.php'>Manage Templates</a> | 
+<a href='locations.php'>Manage Locations</a><br><br>
 
 <?php
 if(isset($_POST['submit']))
