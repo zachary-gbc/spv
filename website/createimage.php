@@ -38,8 +38,8 @@ while($row = mysqli_fetch_array($rs))
     $arcstartangle=$row['SPL_ArcStartAngle'];
     $arcendangle=$row['SPL_ArcEndAngle'];
 
-    if($lineorarc == "L") { imageline($image,$linestartx,$linestarty,$lineendx,$lineendy,$black); }
-    else { imagearc($image,$arccenterx,$arccentery,$arcwidth,$archeight,$arcstartangle,$arcendangle,$black); }
+    if($lineorarc == "L") { imagesetthickness($image,6); imageline($image,$linestartx,$linestarty,$lineendx,$lineendy,$black); }
+    else { imagesetthickness($image,6); imagearc($image,$arccenterx,$arccentery,$arcwidth,$archeight,$arcstartangle,$arcendangle,$black); }
 }
 
 // Get plot item locations
