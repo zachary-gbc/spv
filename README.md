@@ -8,8 +8,7 @@
         - Update Hostname (recommended to know which device is which but not required)
         - Wireless LAN
         - Update password (recommended but not required)
-    - Interface Options
-        - Enable SSH (recommended for remote access but not required)
+        - Admin password, set to No (recommended but not required)
     - Localisation Options
         - Timezone
     - Reboot
