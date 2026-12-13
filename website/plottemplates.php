@@ -9,9 +9,26 @@
 <a href='locations.php'>Manage Locations</a><br><br>
 
 <?php
+if(isset($_GET['duplicate']) && is_numeric($_GET['duplicate']))
+{
+    $template=$_GET['duplicate'];
+    $insert="INSERT INTO spv_StagePlotTemplates (SPT_Name) VALUES('Duplicate Plot');";
+    if(!$rs=mysqli_query($db,$insert)) { echo("Unable to Run Query: $insert"); exit; }
+    $newid=mysqli_insert_id($db);
+
+    $insertlines="INSERT INTO spv_StagePlotLines(SPL_PlotTemplate, SPL_LineOrArc, SPL_LineStartX, SPL_LineStartY, SPL_LineEndX, SPL_LineEndY, SPL_ArcCenterX, SPL_ArcCenterY, SPL_ArcWidth, SPL_ArcHeight, SPL_ArcStartAngle, SPL_ArcEndAngle SELECT '$newid', SPL_LineOrArc, SPL_LineStartX, SPL_LineStartY, SPL_LineEndX, SPL_LineEndY, SPL_ArcCenterX, SPL_ArcCenterY, SPL_ArcWidth, SPL_ArcHeight, SPL_ArcStartAngle, SPL_ArcEndAngle WHERE (SPL_PlotTemplate='$template')";
+    if(!$rs=mysqli_query($db,$insertlines)) { echo("Unable to Run Query: $insertlines"); exit; }
+
+    $insertlocations="INSERT INTO spv_StageLocations(SL_PlotTemplate, SL_StartX, SL_StartY, SL_DefaultMainText, SL_DefaultSub1Text, SL_DefaultSub2Text SELECT '$newid', SL_StartX, SL_StartY, SL_DefaultMainText, SL_DefaultSub1Text, SL_DefaultSub2Text FROM spv_StageLocations (WHERE SL_PlotTemplate='$template')";
+    if(!$rs=mysqli_query($db,$insertlocations)) { echo("Unable to Run Query: $insertlocations"); exit; }
+}
 if(isset($_POST['submit']))
 {
     $template=$_POST['plottemplate'];
+    $templatename=$_POST['templatename'];
+    $update="UPDATE spv_StagePlotTemplates SET SPT_Name='$templatename' WHERE (SPT_ID='$template')";
+    if(!$rs=mysqli_query($db,$update)) { echo("Unable to Run Query: $update"); exit; }
+
     if(isset($_POST['newstartx']) && isset($_POST['newstarty']) && isset($_POST['newendx']) && isset($_POST['newendy']) && $_POST['newstartx'] > 0 && $_POST['newstarty'] > 0 && $_POST['newendx'] > 0 && $_POST['newendy'] > 0)
     {
         $newstartx=$_POST['newstartx'];
@@ -45,7 +62,7 @@ if(isset($_POST['submit']))
         $insert="INSERT INTO spv_StageLocations(SL_PlotTemplate, SL_StartX, SL_StartY, SL_DefaultMainText, SL_DefaultSub1Text, SL_DefaultSub2Text) VALUES('$template', '$newlstartx', '$newlstarty', '$newmain', '$newsub1', '$newsub2')";
         if(!$rs=mysqli_query($db,$insert)) { echo("Unable to Run Query: $insert"); exit; }
     }
-    
+
     $x=1;
     while(isset($_POST["id$x"]))
     {
@@ -103,11 +120,25 @@ if(isset($_POST['submit']))
         $insert="INSERT INTO spv_StagePlotTemplates(SPT_Name) VALUES('$newname')";
         if(!$rs=mysqli_query($db,$insert)) { echo("Unable to Run Query: $insert"); exit; }
     }
+
+    if(isset($_POST['delete']))
+    {
+        $delete="DELETE FROM spv_StagePlotTemplates WHERE (SPT_ID='$template')";
+        if(!$rs=mysqli_query($db,$delete)) { echo("Unable to Run Query: $delete"); exit; }
+        $cleanuplines="DELETE FROM spv_StagePlotLines WHERE (SPL_PlotTemplate NOT IN (SELECT SPT_ID FROM spv_StagePlotTemplates))";
+        if(!$rs=mysqli_query($db,$cleanuplines)) { echo("Unable to Run Query: $cleanuplines"); exit; }
+        $cleanuplocations="DELETE FROM spv_StageLocations WHERE (SL_PlotTemplate NOT IN (SELECT SPT_ID FROM spv_StagePlotTemplates))";
+        if(!$rs=mysqli_query($db,$cleanuplocations)) { echo("Unable to Run Query: $cleanuplocations"); exit; }
+    }
 }
 
-if(isset($_GET['template']))
+if(isset($_GET['template']) && !isset($_POST['delete']))
 {
     $template=$_GET['template']; $table=""; $x=1;
+    $templatename="SELECT SPT_Name FROM spv_StagePlotTemplates WHERE (SPT_ID='$template')"; $plotname="";
+    if(!$rs=mysqli_query($db,$templatename)) { echo("Unable to Run Query: $templatename"); exit; }
+    while($row = mysqli_fetch_array($rs)) { $plotname=$row['SPT_Name']; }
+
     $getlines="SELECT * FROM spv_StagePlotLines WHERE (SPL_PlotTemplate='$template') ORDER BY SPL_LineOrArc"; $lineorarc="na";
     if(!$rs=mysqli_query($db,$getlines)) { echo("Unable to Run Query: $getlines"); exit; }
     while($row = mysqli_fetch_array($rs))
@@ -187,10 +218,12 @@ if(isset($_GET['template']))
     $ltable.=("<td><input type='text' style='width:100px' name='newsub2' /></td>\n</tr>\n");
 
     echo("<form method='post' action=''>");
+    echo("Template Name: <input type='text' name='templatename' value='$plotname' /> &nbsp; <a href='?duplicate=$template'>Duplicate Template</a><br>\n");
+    echo("<input type='checkbox' name='delete' /> Delete Template<br><br>\n");
     echo("<input type='hidden' name='plottemplate' value='$template' />\n<h3 style='margin:0px'>Lines and Arcs:</h3>\n<table>$table</table>\n");
     echo("<input type='submit' name='submit' value='Submit Changes' /><br><br><h3 style='margin:0px'>Locations:</h3>\n");
     echo("<table>\n<tr>\n<th>ID</th>\n<th>Start X</th>\n<th>Start Y</th>\n<th>Main Text</th>\n<th>Sub Text 1</th>\n");
-    echo("<th>Sub Text 2</th>\n<th>Delete</th>\n</tr>\n$ltable</table>\n");
+    echo("<th>Sub Text 2</th><th>Delete</th>\n</tr>\n$ltable</table>\n");
     echo("<input type='submit' name='submit' value='Submit Changes' /></form>\n");
     echo("<br><iframe name='view' style='width:1600px;height:800px;border=0' src='createimage.php?template=$template'></iframe>");
 }
