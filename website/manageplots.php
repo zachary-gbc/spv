@@ -83,7 +83,7 @@ elseif(isset($_POST['submit']))
     }
 }
 
-$defaultnow=date("Y-n-d\TH:m"); $downloadtemplates=""; $name=""; $locid=""; $eventdate=""; $start1=""; $start2=""; $customplot=""; $plotdetails=""; $edit="";
+$defaultnow=date("Y-n-d\TH:m"); $downloadtemplates=""; $name=""; $locid=""; $eventdate=""; $start1=""; $start2=""; $customplot=""; $plotdetails=""; $edit=""; $editplot="";
 
 $plots="SELECT Plot_ID, Plot_Name, Plot_EventDate, Plot_Start1, Plot_Start2, Loc_ID, Loc_Name, GREATEST(Plot_Start1, Plot_Start2) AS MaxStart FROM spv_StagePlots INNER JOIN spv_Locations ON spv_StagePlots.Plot_Location=spv_Locations.Loc_ID ORDER BY Plot_Location, MaxStart DESC"; $table=""; $x=0;
 if(!$rs=mysqli_query($db,$plots)) { echo("Unable to Run Query: $plots"); exit; }

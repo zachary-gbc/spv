@@ -16,10 +16,10 @@ if(isset($_GET['duplicate']) && is_numeric($_GET['duplicate']))
     if(!$rs=mysqli_query($db,$insert)) { echo("Unable to Run Query: $insert"); exit; }
     $newid=mysqli_insert_id($db);
 
-    $insertlines="INSERT INTO spv_StagePlotLines(SPL_PlotTemplate, SPL_LineOrArc, SPL_LineStartX, SPL_LineStartY, SPL_LineEndX, SPL_LineEndY, SPL_ArcCenterX, SPL_ArcCenterY, SPL_ArcWidth, SPL_ArcHeight, SPL_ArcStartAngle, SPL_ArcEndAngle SELECT '$newid', SPL_LineOrArc, SPL_LineStartX, SPL_LineStartY, SPL_LineEndX, SPL_LineEndY, SPL_ArcCenterX, SPL_ArcCenterY, SPL_ArcWidth, SPL_ArcHeight, SPL_ArcStartAngle, SPL_ArcEndAngle WHERE (SPL_PlotTemplate='$template')";
+    $insertlines="INSERT INTO spv_StagePlotLines(SPL_PlotTemplate, SPL_LineOrArc, SPL_LineStartX, SPL_LineStartY, SPL_LineEndX, SPL_LineEndY, SPL_ArcCenterX, SPL_ArcCenterY, SPL_ArcWidth, SPL_ArcHeight, SPL_ArcStartAngle, SPL_ArcEndAngle) SELECT '$newid', SPL_LineOrArc, SPL_LineStartX, SPL_LineStartY, SPL_LineEndX, SPL_LineEndY, SPL_ArcCenterX, SPL_ArcCenterY, SPL_ArcWidth, SPL_ArcHeight, SPL_ArcStartAngle, SPL_ArcEndAngle FROM spv_StagePlotLines WHERE (SPL_PlotTemplate='$template')";
     if(!$rs=mysqli_query($db,$insertlines)) { echo("Unable to Run Query: $insertlines"); exit; }
 
-    $insertlocations="INSERT INTO spv_StageLocations(SL_PlotTemplate, SL_StartX, SL_StartY, SL_DefaultMainText, SL_DefaultSub1Text, SL_DefaultSub2Text SELECT '$newid', SL_StartX, SL_StartY, SL_DefaultMainText, SL_DefaultSub1Text, SL_DefaultSub2Text FROM spv_StageLocations (WHERE SL_PlotTemplate='$template')";
+    $insertlocations="INSERT INTO spv_StageLocations(SL_PlotTemplate, SL_StartX, SL_StartY, SL_DefaultMainText, SL_DefaultSub1Text, SL_DefaultSub2Text) SELECT '$newid', SL_StartX, SL_StartY, SL_DefaultMainText, SL_DefaultSub1Text, SL_DefaultSub2Text FROM spv_StageLocations (WHERE SL_PlotTemplate='$template')";
     if(!$rs=mysqli_query($db,$insertlocations)) { echo("Unable to Run Query: $insertlocations"); exit; }
 }
 if(isset($_POST['submit']))
