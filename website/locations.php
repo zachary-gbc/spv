@@ -54,10 +54,8 @@ while($row = mysqli_fetch_array($rs))
 }
 
 echo("<form method='post' action='' enctype='multipart/form-data'>\n");
-echo("<table>\n<tr>\n<th>ID</th>\n<th>Name</th><th>Template</th><th>Delete</th>\n</tr>\n$table</table>\n");
+if($table != "") { echo("<table>\n<tr>\n<th>ID</th>\n<th>Name</th><th>Template</th><th>Delete</th>\n</tr>\n$table</table>\n"); }
 echo("<br>New Location Name: <input type='text' name='newloc' />\n <br><br><input type='submit' name='submit' value='Submit Changes' />\n</form>\n");
-
-echo("<br><br><a href='manageplot.php'>Add / Manage Plots</a>\n<br><br>\n");
 ?>
 
 <?php include('footer.php'); ?>
