@@ -30,13 +30,15 @@ elseif(isset($_POST['submit']))
 
         if($editid == "")
         {
-            $query="INSERT INTO spv_StagePlots(Plot_Name, Plot_Location, Plot_EventDate, Plot_Start1, Plot_Start2) VALUES('$plotname', '$location', '$eventdate', '$start1', '$start2')";
+            $insert="INSERT INTO spv_StagePlots(Plot_Name, Plot_Location, Plot_EventDate, Plot_Start1, Plot_Start2) VALUES('$plotname', '$location', '$eventdate', '$start1', '$start2')";
+            if(!mysqli_query($db,$insert)) { echo("Unable to Add/Edit New Plot"); exit; }
+            $editid=mysqli_insert_id($db);
         }
         else
         {
-            $query="UPDATE spv_StagePlots SET Plot_Name='$plotname', Plot_EventDate='$eventdate', Plot_Start1='$start1', Plot_Start2='$start2' WHERE (Plot_ID='$editid')";
+            $update="UPDATE spv_StagePlots SET Plot_Name='$plotname', Plot_EventDate='$eventdate', Plot_Start1='$start1', Plot_Start2='$start2' WHERE (Plot_ID='$editid')";
+            if(!mysqli_query($db,$update)) { echo("Unable to Add/Edit New Plot"); exit; }
         }
-        if(!mysqli_query($db,$query)) { echo("Unable to Add/Edit New Plot"); exit; }
 
         if($_FILES["uploadfile"]["error"] == 0)
         {
@@ -63,7 +65,6 @@ elseif(isset($_POST['submit']))
                 if(!mysqli_query($db,$insert)) { echo("Unable to Run Query: $insert"); exit; }
                 $x++;
             }
-            //add new items
         }
         elseif($template != "")
         {
