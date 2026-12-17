@@ -44,16 +44,16 @@ echo($locations);
 
 if ($plotid != "")
 {
-    echo("<div class='viewplotname'><br>$name</div><br>");
+    echo("<div class='viewplot'>\n<div class='viewplotname'><br>$name</div>\n");
+    echo("<form method='get' action='index.php' class='viewplotrefreshform'>$urlvars<input type='submit' value='REFRESH' /></form>\n");
     $customplot="SELECT * FROM spv_CustomPlots WHERE (CP_PlotID='$plotid')"; $custom=false;
     if(!$rs=mysqli_query($db,$customplot)) { echo("Unable to Run Query: $customplot"); exit; }
     while($row = mysqli_fetch_array($rs)) { $custom=true; break; }
 
-    if($custom == true) { echo("<img src='createimage.php?plot=$plotid' class='viewplotimage'>"); }
-    elseif(file_exists("files/$plotid.png")) { echo("<img src='files/$plotid.png' class='viewplotimage'>"); }
-    else { echo("<div class='viewplotname'><br><br>No Plot File Available</div><br>"); }
-
-    echo("<form method='get' action='index.php' style='text-align:center'>$urlvars<input type='submit' value='REFRESH' /></form>");
+    if($custom == true) { echo("<img src='createimage.php?plot=$plotid' style='width:99%;height:auto'>\n"); }
+    elseif(file_exists("files/$plotid.png")) { echo("<img src='files/$plotid.png' style='width:99%;height:auto'>\n"); }
+    else { echo("<div class='viewplotname'><br><br>No Plot File Available</div>\n"); }
+    echo("</div>\n");
 }
 
 include('footer.php');

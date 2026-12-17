@@ -37,12 +37,19 @@ html, body {
     padding-top: 5px;
     padding-bottom: 5px;
 }
-.viewplotimage {
+.viewplot {
     display: block;
     margin-left: auto;
     margin-right: auto;
-    max-width: 99%;
-    max-height: 99vh;
+    max-width: 99vw;
+    max-height: 99dvh;
+}
+.viewplotrefreshform {
+    text-align: center;
+    margin-top: 1px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 2px;
 }
 h1, h2, h3, h4, h5, h6 {
     color: blue;
